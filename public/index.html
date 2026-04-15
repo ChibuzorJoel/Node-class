@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Express App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>User API</h1>
+
+  <p>This is a simple frontend connected to Express API</p>
+
+  <button onclick="getUsers()">Load Users</button>
+
+  <ul id="userList"></ul>
+
+  <script>
+    // Fetch users from API
+    async function getUsers() {
+      const res = await fetch('/api/users');
+      const users = await res.json();
+
+      const list = document.getElementById('userList');
+      list.innerHTML = '';
+
+      users.forEach(user => {
+        const li = document.createElement('li');
+        li.innerText = user.name + ' (' + user.age + ')';
+        list.appendChild(li);
+      });
+    }
+  </script>
+
+</body>
+</html>
